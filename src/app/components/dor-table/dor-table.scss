@@ -1,0 +1,319 @@
+$border-color: #e5e7eb;
+$header-bg: #f9fafb;
+$row-hover-bg: #f3f4f6;
+$text-color: #111827;
+$muted-color: #6b7280;
+$radius: 8px;
+
+// The table fills the height its parent gives it.
+// Toolbar stays fixed; only .table-scroll scrolls, and thead sticks inside it.
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.dor-table {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.table-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 14px;
+  color: $text-color;
+  border: 1px solid $border-color;
+  border-radius: $radius;
+  background: #fff;
+}
+
+th,
+td {
+  padding: 12px 16px;
+  text-align: start;
+}
+
+thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: $header-bg;
+  white-space: nowrap;
+  color: $muted-color;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-bottom: 1px solid $border-color;
+}
+
+tbody {
+  tr {
+    transition: background-color 0.15s ease;
+
+    &.clickable {
+      cursor: pointer;
+    }
+
+    &.selected td {
+      background: #eff6ff;
+    }
+
+    &:hover {
+      background: $row-hover-bg;
+    }
+
+    &:not(:last-child) td {
+      border-bottom: 1px solid $border-color;
+    }
+  }
+}
+
+.select-cell {
+  width: 1%;
+  padding-inline-end: 0;
+
+  input {
+    cursor: pointer;
+  }
+}
+
+.sort-btn {
+  background: none;
+  border: 0;
+  padding: 0 4px;
+  margin-inline-start: 4px;
+  color: inherit;
+  cursor: pointer;
+  opacity: 0.4;
+  transition: opacity 0.15s ease;
+
+  &:hover,
+  &.active {opacity: 1;}
+
+  i {transition: transform 0.2s ease;}
+  &.asc i {transform: rotate(180deg);}
+}
+
+.actions {
+  position: relative;
+  display: inline-block;
+}
+
+.actions-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  background: #fff;
+  border: 1px solid $border-color;
+  border-radius: 6px;
+  font-size: 13px;
+  color: inherit;
+  cursor: pointer;
+
+  i {
+    font-size: 10px;
+    opacity: 0.6;
+  }
+
+  &:hover {
+    background: $row-hover-bg;
+  }
+}
+
+.actions-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  inset-inline-end: 0;
+  z-index: 10;
+  min-width: 140px;
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  background: #fff;
+  border: 1px solid $border-color;
+  border-radius: $radius;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+
+  button {
+    display: block;
+    width: 100%;
+    padding: 8px 12px;
+    text-align: start;
+    background: none;
+    border: 0;
+    border-radius: 6px;
+    color: inherit;
+    cursor: pointer;
+
+    &:hover {
+      background: $row-hover-bg;
+    }
+  }
+}
+
+.actions-cell {
+  width: 1%;
+  text-align: end;
+}
+
+.search {
+  position: relative;
+  width: 260px;
+
+  input {
+    width: 100%;
+    padding-block: 6px;
+    padding-inline: 10px 30px;
+    border: 1px solid $border-color;
+    border-radius: 6px;
+    font-size: 13px;
+
+    &:focus {
+      outline: none;
+      border-color: #93c5fd;
+    }
+  }
+}
+
+.clear-btn {
+  position: absolute;
+  top: 50%;
+  inset-inline-end: 6px;
+  transform: translateY(-50%);
+  padding: 2px 4px;
+  background: none;
+  border: 0;
+  color: $muted-color;
+  cursor: pointer;
+}
+
+.bulk .actions-menu {
+  inset-inline-start: 0;
+  inset-inline-end: auto;
+}
+
+tbody tr.editing td {
+  background: #fffbeb;
+}
+
+.edit-btn {
+  margin-inline-start: 6px;
+  padding: 0 4px;
+  background: none;
+  border: 0;
+  color: $muted-color;
+  font-size: 12px;
+  cursor: pointer;
+  opacity: 0.6;
+
+  &:hover {
+    opacity: 1;
+  }
+}
+
+.cell-input {
+  width: 100%;
+  min-width: 120px;
+  padding: 4px 8px;
+  border: 1px solid #93c5fd;
+  border-radius: 4px;
+  font: inherit;
+  background: #fff;
+
+  &:focus {
+    outline: none;
+  }
+}
+
+.edit-actions {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  background: #fff;
+  border: 1px solid $border-color;
+  border-radius: 6px;
+  cursor: pointer;
+
+  &.apply  { color: #15803d; }
+  &.cancel { color: #b91c1c; }
+
+  &:hover {
+    background: $row-hover-bg;
+  }
+}
+.add-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: #2563eb;
+  border: 1px solid #2563eb;
+  border-radius: 6px;
+  color: #fff;
+  font-size: 13px;
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    background: #1d4ed8;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.icon-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.state-cell {
+  padding: 32px 16px;
+  text-align: center;
+  color: $muted-color;
+
+  i {
+    margin-inline-end: 6px;
+  }
+}
+
+.link-btn {
+  margin-inline-start: 8px;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: #2563eb;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.cell-input.invalid {
+  border-color: #dc2626;
+}
+
+.field-error {
+  display: block;
+  margin-top: 4px;
+  color: #dc2626;
+  font-size: 12px;
+}

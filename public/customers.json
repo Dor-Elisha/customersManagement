@@ -1,0 +1,22 @@
+[
+  { "id": 1, "name": "Noa Levi", "email": "noa.levi@example.com", "status": "active", "createdAt": "2026-01-14T09:30:00Z" },
+  { "id": 2, "name": "Yossi Cohen", "email": "yossi.cohen@example.com", "status": "inactive", "createdAt": "2025-11-02T14:10:00Z" },
+  { "id": 3, "name": "Maya Ben-David", "email": "maya.bd@example.com", "status": "pending", "createdAt": "2026-03-21T08:00:00Z" },
+  { "id": 4, "name": "Daniel Mizrahi", "email": "daniel.m@example.com", "status": "active", "createdAt": "2025-08-17T11:45:00Z" },
+  { "id": 5, "name": "Shira Katz", "email": "shira.katz@example.com", "status": "active", "createdAt": "2026-05-09T16:20:00Z" },
+  { "id": 6, "name": "Amit Peretz", "email": "amit.peretz@example.com", "status": "pending", "createdAt": "2026-07-30T10:05:00Z" },
+  { "id": 7, "name": "Tamar Azulay", "email": "tamar.azulay@example.com", "status": "inactive", "createdAt": "2025-12-11T13:15:00Z" },
+  { "id": 8, "name": "Omer Friedman", "email": "omer.f@example.com", "status": "active", "createdAt": "2026-09-03T07:50:00Z" },
+  { "id": 9, "name": "Lior Shapiro", "email": "lior.shapiro@example.com", "status": "active", "createdAt": "2026-10-19T12:00:00Z" },
+  { "id": 10, "name": "Gal Avraham", "email": "gal.avraham@example.com", "status": "pending", "createdAt": "2026-11-20T15:40:00Z" },
+  { "id": 11, "name": "Yael Rosen", "email": "yael.rosen@example.com", "status": "active", "createdAt": "2025-06-05T08:25:00Z" },
+  { "id": 12, "name": "Itay Golan", "email": "itay.golan@example.com", "status": "inactive", "createdAt": "2026-02-12T17:30:00Z" },
+  { "id": 13, "name": "Noga Barak", "email": "noga.barak@example.com", "status": "active", "createdAt": "2026-04-27T10:10:00Z" },
+  { "id": 14, "name": "Eitan Weiss", "email": "eitan.weiss@example.com", "status": "pending", "createdAt": "2025-09-23T14:55:00Z" },
+  { "id": 15, "name": "Hila Dahan", "email": "hila.dahan@example.com", "status": "active", "createdAt": "2026-06-18T09:40:00Z" },
+  { "id": 16, "name": "Ron Segal", "email": "ron.segal@example.com", "status": "inactive", "createdAt": "2025-10-08T11:20:00Z" },
+  { "id": 17, "name": "Adi Malka", "email": "adi.malka@example.com", "status": "active", "createdAt": "2026-08-14T16:05:00Z" },
+  { "id": 18, "name": "Nadav Levy", "email": "nadav.levy@example.com", "status": "pending", "createdAt": "2026-10-02T13:35:00Z" },
+  { "id": 19, "name": "Michal Ohayon", "email": "michal.ohayon@example.com", "status": "active", "createdAt": "2025-07-29T07:15:00Z" },
+  { "id": 20, "name": "Yonatan Harel", "email": "yonatan.harel@example.com", "status": "inactive", "createdAt": "2026-11-27T18:50:00Z" }
+]

@@ -1,0 +1,215 @@
+<div class="dor-table">
+    <div class="w-100 d-flex align-items-center justify-content-between gap-2 mb-2">
+        <div>
+            @if (addable) {
+                <button type="button" class="add-btn" (click)="startAdd()" [disabled]="!!newRow">
+                    <i class="fa-solid fa-plus"></i>
+                    {{ addLabel }}
+                </button>
+            }
+        </div>
+        <div class="d-flex align-items-center gap-2">
+            @if (selectable && selectedRows.length && bulkActions.length) {
+                <div class="actions bulk">
+                    <button type="button" class="actions-toggle" (click)="toggleBulk($event)">
+                    {{ actionsLabel }} ({{ selectedRows.length }})
+                    <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+    
+                    @if (bulkOpen) {
+                    <ul class="actions-menu">
+                        @for (action of bulkActions; track action) {
+                        <li>
+                            <button type="button" (click)="selectBulkAction(action)">{{ action }}</button>
+                        </li>
+                        }
+                    </ul>
+                    }
+                </div>
+            }
+            <!-- search box -->
+            <div class="search">
+                <input type="text" placeholder="Search..." [(ngModel)]="searchTerm">
+                @if (searchTerm) {
+                    <button type="button" class="clear-btn" (click)="searchTerm = ''">
+                    <i class="fa-solid fa-xmark"></i>
+                    </button>
+                }
+            </div>
+        </div>
+    </div>
+    <div class="table-scroll">
+        <table>
+            <thead>
+                <tr>
+                    @if (selectable) {
+                        <th class="select-cell"></th>
+                    }
+                    @for (col of cols; track $index) {
+                        <th>
+                            {{col.name}}
+                            @if (col.sort) {
+                                <button type="button" class="sort-btn" [class.active]="sortKey === colKey(col)" [class.asc]="sortKey === colKey(col) && sortDir === 'asc'" (click)="onSort(col)">
+                                    <i class="fa-solid fa-arrow-down"></i>
+                                </button>
+                            }
+                        </th>
+                    }
+                    @if (actions.length) {
+                        <th class="actions-cell">{{ actionsLabel }}</th>
+                    }
+                </tr>
+            </thead>
+
+            <tbody>
+                <!-- new row (add item) -->
+                @if (newRow) {
+                    <tr class="editing">
+                        @if (selectable) {
+                            <td class="select-cell"></td>
+                        }
+                        @for (col of cols; track $index) {
+                            @let key = colKey(col);
+                            <td>
+                                @if (canEdit(col)) {
+                                    @if (isStatus(colSample(col))) {
+                                        <select class="cell-input" [(ngModel)]="newRow[key]">
+                                            @for (status of statusOptions; track status) {
+                                                <option [value]="status">{{ status }}</option>
+                                            }
+                                        </select>
+                                    } @else {
+                                        @let addError = newRow[key] ? fieldError(col, newRow[key]) : null;
+                                        <input class="cell-input"
+                                            [class.invalid]="!!addError"
+                                            [type]="inputType(col)"
+                                            [placeholder]="col.name"
+                                            [(ngModel)]="newRow[key]"
+                                            (keydown.enter)="applyAdd()">
+                                        @if (addError) {
+                                            <small class="field-error">{{ addError }}</small>
+                                        }
+                                    }
+                                }
+                            </td>
+                        }
+                        @if (actions.length) {
+                            <td class="actions-cell">
+                                <div class="edit-actions">
+                                    <button type="button" class="icon-btn apply" [disabled]="!canApplyAdd" (click)="applyAdd()">
+                                        <i class="fa-solid fa-check"></i>
+                                    </button>
+                                    <button type="button" class="icon-btn cancel" (click)="cancelAdd()">
+                                        <i class="fa-solid fa-xmark"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        }
+                    </tr>
+                }
+                @if (loading) {
+                    <tr>
+                        <td class="state-cell" [attr.colspan]="colspan">
+                            <i class="fa-solid fa-spinner fa-spin"></i> Loading…
+                        </td>
+                    </tr>
+                } @else {
+                    @for (row of sortedList; track $index) {
+                        @let editing = row === editRow;
+                        <tr [class.editing]="editing" [class.selected]="isSelected(row)" [class.clickable]="selectable" (click)="selectable && !editing && toggleRow(row)">
+                            @if (selectable) {
+                                <td class="select-cell">
+                                    <input type="checkbox"
+                                            [checked]="isSelected(row)"
+                                            (click)="$event.stopPropagation()"
+                                            (change)="toggleRow(row)">
+                                </td>
+                            }
+                            @for (col of cols; track $index) {
+                                @let key = colKey(col);
+                                @let value = (editing ? draft : row)[key];
+
+                                @let editError = editing && canEdit(col) ? fieldError(col, value) : null;
+
+                                <td [class]="statusClass(value)">
+                                    @if (editing && editField === key) {
+                                    @if (isStatus(colSample(col))) {
+                                        <select class="cell-input" [(ngModel)]="draft[key]" (change)="editField = null">
+                                        @for (status of statusOptions; track status) {
+                                            <option [value]="status">{{ status }}</option>
+                                        }
+                                        </select>
+                                    } @else {
+                                        <input class="cell-input"
+                                            [class.invalid]="!!editError"
+                                            [type]="inputType(col)"
+                                            [(ngModel)]="draft[key]"
+                                            (keydown.enter)="closeField(col)">
+                                    }
+                                    } @else {
+                                    @if (isDate(value)) {
+                                        {{ value | date: 'dd/MM/yyyy HH:mm' }}
+                                    } @else {
+                                        {{ value }}
+                                    }
+
+                                    @if (editing && canEdit(col)) {
+                                        <button type="button" class="edit-btn" (click)="editField = key">
+                                        <i class="fa-solid fa-pen"></i>
+                                        </button>
+                                    }
+                                    }
+                                    @if (editError) {
+                                        <small class="field-error">{{ editError }}</small>
+                                    }
+                                </td>
+                            }
+                            <!-- action cell -->
+                            @if (actions.length) {
+                                <td class="actions-cell" (click)="$event.stopPropagation()">
+                                    @if (editing) {
+                                        <div class="edit-actions">
+                                            <button type="button" class="icon-btn apply" [disabled]="!isRowValid(draft)" (click)="applyEdit()">
+                                            <i class="fa-solid fa-check"></i>
+                                            </button>
+                                            <button type="button" class="icon-btn cancel" (click)="cancelEdit()">
+                                            <i class="fa-solid fa-xmark"></i>
+                                            </button>
+                                        </div>
+                                    } @else {
+                                        <div class="actions">
+                                            <button type="button" class="actions-toggle" (click)="toggleMenu(row, $event)">
+                                                {{ actionsLabel }}
+                                                <i class="fa-solid fa-chevron-down"></i>
+                                            </button>
+                                            @if (openRow === row) {
+                                                <ul class="actions-menu">
+                                                @for (action of actions; track action) {
+                                                    <li>
+                                                    <button type="button" (click)="selectAction(action, row)">{{ action }}</button>
+                                                    </li>
+                                                }
+                                                </ul>
+                                            }
+                                        </div>
+                                    }
+                                </td>
+                            }
+                        </tr>
+                    } @empty {
+                        <tr>
+                            <td class="state-cell" [attr.colspan]="colspan">
+                                @if (searchTerm) {
+                                    No results for "{{ searchTerm }}"
+                                    <button type="button" class="link-btn" (click)="searchTerm = ''">Clear search</button>
+                                } @else {
+                                    {{ emptyText }}
+                                }
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
